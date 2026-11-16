@@ -1,0 +1,19 @@
+---
+import GalleryPage from '../../components/GalleryPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { seoOverrides } from '../../lib/seoOverrides';
+import { pages } from '../../lib/site';
+
+// This route has no request-specific data. Prerender it so `/gallery/` is
+// served by Cloudflare's static asset layer instead of the SSR catch-all.
+export const prerender = true;
+
+const page = pages['/gallery/'];
+const seoOverride = seoOverrides['/gallery/'];
+const title = seoOverride?.title || page.title;
+const description = seoOverride?.description || page.description;
+---
+
+<BaseLayout title={title} description={description}>
+  <GalleryPage />
+</BaseLayout>

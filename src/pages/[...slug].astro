@@ -25,6 +25,7 @@ import MicroMarketPage from '../components/MicroMarketPage.astro';
 import { microMarkets, type MicroMarketPath } from '../lib/microMarkets';
 import { getAllPosts } from '../lib/sanity/posts';
 import type { SanityPost } from '../lib/sanity/types';
+import { seoOverrides } from '../lib/seoOverrides';
 
 // Blog posts are published independently in Sanity. Render this route on the
 // worker so a newly published post is visible without rebuilding the website.
@@ -38,6 +39,7 @@ const blogPageNumber = journalPageNumber;
 const page = pages[path] || (journalPageNumber ? pages['/journal/'] : undefined);
 const record = wordpressRecords.find((item) => item.path === path);
 const sanityPost = sanityPosts.find((item) => `/${item.slug}/` === path);
+const seoOverride = seoOverrides[path];
 if (!page && !record && !sanityPost) return Astro.redirect('/404/');
 const service = services.find(([, href]) => href === path);
 const microMarketPath = path in microMarkets ? path as MicroMarketPath : undefined;
@@ -53,9 +55,9 @@ const totalJournalPages = 1 + Math.ceil(Math.max(0, articles.length - 6) / 10);
 const visibleArticles = journalPageNumber === 1 ? articles.slice(0, 6) : journalPageNumber > 1 ? articles.slice(6 + (journalPageNumber - 2) * 10, 6 + (journalPageNumber - 1) * 10) : [];
 const projects = wordpressRecords.filter((item) => item.type === 'portfolio');
 const heading = sanityPost?.title || record?.title || service?.[0] || (journalPageNumber > 1 ? `${page!.heading} — Page ${journalPageNumber}` : page!.heading);
-const description = sanityPost?.seo?.description || record?.description || service?.[2] || page?.intro || '';
+const description = seoOverride?.description || sanityPost?.seo?.description || record?.description || service?.[2] || page?.intro || '';
 const eyebrow = service ? 'Services' : sanityPost ? 'Journal' : record?.type === 'portfolio' ? 'Selected project' : path === '/about/' ? 'Orange Offices' : record ? 'Orange Offices' : page!.eyebrow;
-const title = sanityPost?.seo?.title || (sanityPost ? `${sanityPost.title} | Orange Offices` : record?.seoTitle || (service ? `${service[0]} | Orange Offices` : journalPageNumber > 1 ? `Journal — Page ${journalPageNumber} | Orange Offices` : page!.title));
+const title = seoOverride?.title || sanityPost?.seo?.title || (sanityPost ? `${sanityPost.title} | Orange Offices` : record?.seoTitle || (service ? `${service[0]} | Orange Offices` : journalPageNumber > 1 ? `Journal — Page ${journalPageNumber} | Orange Offices` : page!.title));
 const clientLogos = path === '/clients/' && record?.contentHtml ? [...record.contentHtml.matchAll(/<img[^>]+src="([^"]+)"[^>]*>/g)].map((match) => match[1]).slice(5) : [];
 const headquartersAddress = 'AIHP Tower, 249 G, Udyog Vihar Phase 4, Gurgaon 122015';
 const contentHtml = record?.contentHtml
