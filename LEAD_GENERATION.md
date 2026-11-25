@@ -2,7 +2,7 @@
 
 ## Existing lead capture
 
-`src/components/ContactForm.astro` is the live capture path. It validates client-side, includes Zoho's honeypot, posts to Zoho Web-to-Lead, and sends successful visitors to `/thank-you/`.
+`src/components/ContactForm.astro` is the live capture path. It validates client-side, includes Zoho's honeypot and a Cloudflare Turnstile widget, then posts to `/api/enquiry/`. The Worker verifies Turnstile server-side before forwarding the approved fields to Zoho Web-to-Lead and sends successful visitors to `/thank-you/`.
 
 Project pages now use the same form through `ProjectInquiryForm.astro`. The form collects optional office size and project location, then appends these and the project title to Zoho's existing `Description` value. This avoids sending undocumented Zoho custom fields.
 

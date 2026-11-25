@@ -2,8 +2,10 @@
 interface Props { formId?: string; projectTitle?: string; calculator?: boolean; submitLabel?: string; }
 const { formId = 'contact-consultation', projectTitle, calculator = false, submitLabel = 'Book a free consultation' } = Astro.props;
 const fieldId = (name: string) => `${formId}-${name}`;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
-<form class:list={['form', { 'form--calculator': calculator }]} id={formId} name="WebToLeads3372594000001064006" method="post" action="https://crm.zoho.com/crm/WebToLeadForm" accept-charset="UTF-8" data-form="zoho-lead" data-project-title={projectTitle} data-calculator={calculator || undefined} novalidate>
+{turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<form class:list={['form', { 'form--calculator': calculator }]} id={formId} name="WebToLeads3372594000001064006" method="post" action="/api/enquiry/" accept-charset="UTF-8" data-form="zoho-lead" data-project-title={projectTitle} data-calculator={calculator || undefined} data-turnstile-configured={turnstileSiteKey ? 'true' : 'false'} novalidate>
   <div class="form__status" role="alert" tabindex="-1" hidden></div>
   <input type="hidden" name="xnQsjsdp" value="879c5d8ceefe237ee721d37315b7d09869e0c38b0d869c3b8ca53e69271d29a2" />
   <input type="hidden" name="zc_gad" id="zc_gad" value="" />
@@ -21,6 +23,7 @@ const fieldId = (name: string) => `${formId}-${name}`;
   {calculator && <><div><label for={fieldId('area')}>Carpet area (sq. ft.) <span aria-hidden="true">*</span></label><input id={fieldId('area')} data-context-field="Carpet area" inputmode="numeric" pattern="[0-9]+" maxlength="10" required /></div><div><label for={fieldId('team-size')}>Team size <span aria-hidden="true">*</span></label><select id={fieldId('team-size')} data-context-field="Team size" required><option value="">Select team size</option><option>25 seats</option><option>50 seats</option><option>100+ seats</option><option>Custom</option></select></div><div><label for={fieldId('location')}>Project location <span aria-hidden="true">*</span></label><select id={fieldId('location')} data-context-field="Project location" required><option value="">Select location</option><option>Gurgaon</option><option>Noida</option><option>Delhi</option></select></div><div><label for={fieldId('finish-tier')}>Finish tier <span aria-hidden="true">*</span></label><select id={fieldId('finish-tier')} data-context-field="Finish tier" required><option value="">Select finish tier</option><option>Standard Modular</option><option>Bespoke Corporate</option><option>Luxury Executive</option></select></div></>}
   {projectTitle && <><div><label for={fieldId('area')}>Office size <span class="form__optional">Optional</span></label><input id={fieldId('area')} data-project-field="Office size" inputmode="numeric" maxlength="40" /></div><div><label for={fieldId('location')}>Project location <span class="form__optional">Optional</span></label><input id={fieldId('location')} data-project-field="Project location" autocomplete="address-level2" maxlength="100" /></div></>}
   <div class="form__full"><label for={fieldId('description')}>Description <span class="form__optional">Optional</span></label><textarea id={fieldId('description')} name="Description" aria-describedby={`${fieldId('description-hint')} ${fieldId('description-error')}`}></textarea><small id={fieldId('description-hint')}>Tell us about your workspace, approximate area or team size, and target timeline.</small><small class="form__error" id={fieldId('description-error')}></small></div>
+  <div class="form__full form__turnstile">{turnstileSiteKey ? <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="light" data-size="flexible" data-refresh-expired="auto"></div> : <p class="form__error">Spam protection is temporarily unavailable. Please call us to enquire.</p>}</div>
   <button class="button" type="submit" data-label={submitLabel}>{submitLabel} <span aria-hidden="true">→</span></button>
   <p class="form__privacy">We’ll use these details only to respond to your enquiry.</p>
 </form>
@@ -68,6 +71,11 @@ const fieldId = (name: string) => `${formId}-${name}`;
         firstInvalid.focus();
         return;
       }
+      if (form.dataset.turnstileConfigured !== 'true' || !form.querySelector('[name="cf-turnstile-response"]')?.value) {
+        status.textContent = 'Please complete the spam check before sending your enquiry.';
+        status.hidden = false; status.focus();
+        return;
+      }
       const query = new URLSearchParams(location.search);
       if (query.get('service') === 'smarturl' && !form.elements.service) {
         const service = document.createElement('input');
@@ -86,14 +94,13 @@ const fieldId = (name: string) => `${formId}-${name}`;
         const attributionDetails = Object.entries(attribution).map(([key, value]) => `${key}: ${value}`);
         projectDetails.push(...attributionDetails);
         if (projectDetails.length) formData.set('Description', [formData.get('Description'), ...projectDetails].filter(Boolean).join('\n'));
-        const response = await fetch(form.action, { method: 'POST', body: formData, cache: 'no-cache' });
-        const contentType = response.headers.get('content-type') || '';
-        const result = contentType.includes('application/json') ? await response.json() : null;
-        if (!response.ok || result?.actionsubmit === 'error_msg' || result?.invalidCaptcha === 'true') throw new Error(result?.message || result?.actionvalue || 'We could not accept your enquiry right now.');
+        const response = await fetch(form.action, { method: 'POST', body: formData, cache: 'no-cache', headers: { Accept: 'application/json' } });
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.ok) throw new Error(result?.message || 'We could not accept your enquiry right now.');
         if (typeof _wfa_track !== 'undefined' && _wfa_track.wfa_post_submit) _wfa_track.wfa_post_submit(event);
         if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: form.id, page_path: location.pathname });
         if (form.dataset.calculator && typeof window.gtag === 'function') window.gtag('event', 'calculator_lead', { page_path: location.pathname });
-        location.assign('/thank-you/');
+        location.assign(result.redirect || '/thank-you/');
       } catch (error) {
         status.textContent = `${error.message} Call +91 78610 04918 or try again.`;
         status.hidden = false; status.focus(); submit.disabled = false; submit.removeAttribute('aria-busy'); submit.firstChild.textContent = `${submit.dataset.label} `;

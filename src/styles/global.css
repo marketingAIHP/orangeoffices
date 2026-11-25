@@ -2853,6 +2853,8 @@ body { line-height: 1.65; }
 .form [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
 .form__optional { margin-left: .35rem; color: #666; font-size: .75rem; font-weight: 400; }
 .form__privacy { grid-column: 1 / -1; margin: -.35rem 0 0; color: #62645f; font-size: .8rem; }
+.form__turnstile { grid-column: 1 / -1; min-height: 65px; }
+.form__turnstile .cf-turnstile { max-width: 100%; }
 .contact-main__grid { grid-template-columns: minmax(320px, .78fr) minmax(520px, 1.22fr); gap: clamp(3rem, 6vw, 6rem); }
 .contact-copy h2 { font-size: clamp(2.35rem, 4vw, 4rem); }
 .contact-expectations { display: grid; gap: .65rem; padding: 0; margin: 1.75rem 0 2rem; list-style: none; }
