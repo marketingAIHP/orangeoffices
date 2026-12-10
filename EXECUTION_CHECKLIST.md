@@ -11,7 +11,7 @@ Last audited: 5 November 2026 (IST)
 | COMPLETED | Analytics source audit | GTM `GTM-MCXZT8FR` and direct GA4 `G-6P3THWKDVX` are in `BaseLayout.astro`. GTM container contents require GTM access to rule out a duplicate GA4 configuration. |
 | COMPLETED | Technical SEO audit | Canonical URLs, robots, sitemap route, redirects and JSON-LD exist. Breadcrumb UI exists on article and project templates; BreadcrumbList JSON-LD is missing. |
 | COMPLETED | Security audit | Public configuration contains no server secrets. Security headers are present. The legacy API stores plaintext JSON in a field named `payload_ciphertext`, which should not be used for new production submissions until encryption is implemented. |
-| BLOCKED | Attached-PDF review | The local environment has no usable PDF text/rendering executable or Python interpreter. The pasted brief is used as the executable specification pending a readable copy/tool. |
+| COMPLETED | Attached action-plan review | The PDF was visually reviewed in Acrobat. Site-side work has been mapped to implementation; account, approval and source-data work remains explicitly gated below. |
 
 ## Phase 1 - fix and capture
 
@@ -40,6 +40,8 @@ Last audited: 5 November 2026 (IST)
 | Status | Work item | Dependency |
 | --- | --- | --- |
 | COMPLETED | Four micro-market pages | Four unique route-specific B2B landing pages, forms, internal links, shared BreadcrumbList schema, consultation, click-to-call, and configurable WhatsApp CTA support are implemented. |
+| COMPLETED | Three service-location landing pages | Gurgaon, Delhi NCR commercial fit-out and Noida pages now have unique metadata, H1s, scoped copy, internal links, FAQs and conversion forms. |
+| BLOCKED | Portfolio filters | The plan requires verified project industry, seat-count and location metadata. Do not publish filters based on guessed classifications. |
 | NOT STARTED | Paid-campaign landing-page readiness | Campaign requirements and CRM attribution-field mappings are required. |
 | BLOCKED | AIHP referral routing | Existing CRM workflow access and approval are required. |
 

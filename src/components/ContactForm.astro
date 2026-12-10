@@ -5,7 +5,7 @@ const fieldId = (name: string) => `${formId}-${name}`;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 {turnstileSiteKey && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-<form class:list={['form', { 'form--calculator': calculator }]} id={formId} name="WebToLeads3372594000001064006" method="post" action="/api/enquiry/" accept-charset="UTF-8" data-form="zoho-lead" data-project-title={projectTitle} data-calculator={calculator || undefined} data-turnstile-configured={turnstileSiteKey ? 'true' : 'false'} novalidate>
+<form class:list={['form', 'form--compact', { 'form--calculator': calculator }]} id={formId} name="WebToLeads3372594000001064006" method="post" action="/api/enquiry/" accept-charset="UTF-8" data-form="zoho-lead" data-project-title={projectTitle} data-calculator={calculator || undefined} data-turnstile-configured={turnstileSiteKey ? 'true' : 'false'} novalidate>
   <div class="form__status" role="alert" tabindex="-1" hidden></div>
   <input type="hidden" name="xnQsjsdp" value="879c5d8ceefe237ee721d37315b7d09869e0c38b0d869c3b8ca53e69271d29a2" />
   <input type="hidden" name="zc_gad" id="zc_gad" value="" />
@@ -14,12 +14,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   <input type="hidden" name="returnURL" value="null" />
   <!-- Zoho's honeypot field. Do not remove. -->
   <input class="form__honeypot" type="text" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
-  <div><label for={fieldId('first-name')}>First name <span aria-hidden="true">*</span></label><input id={fieldId('first-name')} name="First Name" autocomplete="given-name" placeholder="Your first name" minlength="2" maxlength="40" required aria-describedby={fieldId('first-name-error')} /><small class="form__error" id={fieldId('first-name-error')}></small></div>
-  <div><label for={fieldId('last-name')}>Last name <span aria-hidden="true">*</span></label><input id={fieldId('last-name')} name="Last Name" autocomplete="family-name" placeholder="Your last name" minlength="2" maxlength="80" required aria-describedby={fieldId('last-name-error')} /><small class="form__error" id={fieldId('last-name-error')}></small></div>
-  <div><label for={fieldId('email')}>Work email <span aria-hidden="true">*</span></label><input id={fieldId('email')} name="Email" type="email" autocomplete="email" placeholder="name@company.com" maxlength="100" required aria-describedby={fieldId('email-error')} /><small class="form__error" id={fieldId('email-error')}></small></div>
-  <div><label for={fieldId('company')}>Company <span aria-hidden="true">*</span></label><input id={fieldId('company')} name="Company" autocomplete="organization" placeholder="Company name" maxlength="200" required aria-describedby={fieldId('company-error')} /><small class="form__error" id={fieldId('company-error')}></small></div>
-  <div><label for={fieldId('mobile')}>Mobile number <span aria-hidden="true">*</span></label><input id={fieldId('mobile')} name="Mobile" type="tel" autocomplete="tel" placeholder="Your mobile number" minlength="7" maxlength="30" pattern="[0-9+() -]{7,30}" required aria-describedby={fieldId('mobile-error')} /><small class="form__error" id={fieldId('mobile-error')}></small></div>
-  <div><label for={fieldId('city')}>City <span class="form__optional">Optional</span></label><input id={fieldId('city')} name="City" autocomplete="address-level2" maxlength="100" aria-describedby={fieldId('city-error')} /><small class="form__error" id={fieldId('city-error')}></small></div>
+  <div class="form__field"><label for={fieldId('full-name')}>Full name <span aria-hidden="true">*</span></label><div><input id={fieldId('full-name')} name="Full Name" autocomplete="name" placeholder="Your full name" minlength="2" maxlength="120" required aria-describedby={fieldId('full-name-error')} /><small class="form__error" id={fieldId('full-name-error')}></small></div></div>
+  <div class="form__field"><label for={fieldId('email')}>Work email <span aria-hidden="true">*</span></label><div><input id={fieldId('email')} name="Email" type="email" autocomplete="email" placeholder="name@company.com" maxlength="100" required aria-describedby={fieldId('email-error')} /><small class="form__error" id={fieldId('email-error')}></small></div></div>
+  <div class="form__field"><label for={fieldId('company')}>Company <span aria-hidden="true">*</span></label><div><input id={fieldId('company')} name="Company" autocomplete="organization" placeholder="Company name" maxlength="200" required aria-describedby={fieldId('company-error')} /><small class="form__error" id={fieldId('company-error')}></small></div></div>
+  <div class="form__field"><label for={fieldId('mobile')}>Mobile number <span aria-hidden="true">*</span></label><div><input id={fieldId('mobile')} name="Mobile" type="tel" autocomplete="tel" placeholder="Your mobile number" minlength="7" maxlength="30" pattern="[0-9+() -]{7,30}" required aria-describedby={fieldId('mobile-error')} /><small class="form__error" id={fieldId('mobile-error')}></small></div></div>
+  <div class="form__field"><label for={fieldId('city')}>City <span class="form__optional">Optional</span></label><div><input id={fieldId('city')} name="City" autocomplete="address-level2" maxlength="100" aria-describedby={fieldId('city-error')} /><small class="form__error" id={fieldId('city-error')}></small></div></div>
   {calculator && <><div><label for={fieldId('area')}>Carpet area (sq. ft.) <span aria-hidden="true">*</span></label><input id={fieldId('area')} data-context-field="Carpet area" inputmode="numeric" pattern="[0-9]+" maxlength="10" required /></div><div><label for={fieldId('team-size')}>Team size <span aria-hidden="true">*</span></label><select id={fieldId('team-size')} data-context-field="Team size" required><option value="">Select team size</option><option>25 seats</option><option>50 seats</option><option>100+ seats</option><option>Custom</option></select></div><div><label for={fieldId('location')}>Project location <span aria-hidden="true">*</span></label><select id={fieldId('location')} data-context-field="Project location" required><option value="">Select location</option><option>Gurgaon</option><option>Noida</option><option>Delhi</option></select></div><div><label for={fieldId('finish-tier')}>Finish tier <span aria-hidden="true">*</span></label><select id={fieldId('finish-tier')} data-context-field="Finish tier" required><option value="">Select finish tier</option><option>Standard Modular</option><option>Bespoke Corporate</option><option>Luxury Executive</option></select></div></>}
   {projectTitle && <><div><label for={fieldId('area')}>Office size <span class="form__optional">Optional</span></label><input id={fieldId('area')} data-project-field="Office size" inputmode="numeric" maxlength="40" /></div><div><label for={fieldId('location')}>Project location <span class="form__optional">Optional</span></label><input id={fieldId('location')} data-project-field="Project location" autocomplete="address-level2" maxlength="100" /></div></>}
   <div class="form__full"><label for={fieldId('description')}>Description <span class="form__optional">Optional</span></label><textarea id={fieldId('description')} name="Description" aria-describedby={`${fieldId('description-hint')} ${fieldId('description-error')}`}></textarea><small id={fieldId('description-hint')}>Tell us about your workspace, approximate area or team size, and target timeline.</small><small class="form__error" id={fieldId('description-error')}></small></div>
@@ -29,10 +28,16 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 </form>
 <script is:inline>
   document.querySelectorAll('[data-form="zoho-lead"]').forEach((form) => {
+    const trackAnalytics = (eventName, parameters = {}) => {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+      const debugParameters = new URLSearchParams(location.search).get('debug_mode') === 'true' ? { debug_mode: true } : {};
+      window.gtag('event', eventName, { ...parameters, ...debugParameters });
+    };
     const status = form.querySelector('.form__status');
     const submit = form.querySelector('button[type="submit"]');
     const fields = [...form.querySelectorAll('input:not([type="hidden"]):not(.form__honeypot), textarea, select')];
-    const errorIds = { 'First Name': 'first-name-error', 'Last Name': 'last-name-error', Company: 'company-error', Email: 'email-error', Mobile: 'mobile-error', City: 'city-error', Description: 'description-error' };
+    const errorIds = { 'Full Name': 'full-name-error', Company: 'company-error', Email: 'email-error', Mobile: 'mobile-error', City: 'city-error', Description: 'description-error' };
     const setError = (field, message = '') => {
       const error = form.querySelector(`#${form.id}-${errorIds[field.name]}`);
       if (error) error.textContent = message;
@@ -44,7 +49,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         const value = field.value.trim();
         let message = '';
         if (field.required && !value) message = 'This field is required.';
-        else if ((field.name === 'First Name' || field.name === 'Last Name') && value.length < 2) message = 'Enter at least 2 characters.';
+        else if (field.name === 'Full Name' && value.length < 2) message = 'Enter your full name.';
         else if (!field.validity.valid) message = field.name === 'Email' ? 'Enter a valid email address.' : field.name === 'Mobile' ? 'Enter a valid mobile number.' : 'Enter a valid value.';
         setError(field, message);
         if (message && !firstInvalid) firstInvalid = field;
@@ -57,7 +62,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       form.addEventListener('focusin', () => {
         if (started) return;
         started = true;
-        if (typeof window.gtag === 'function') window.gtag('event', 'calculator_start', { page_path: location.pathname });
+        trackAnalytics('calculator_start', { page_path: location.pathname });
       });
     }
     form.addEventListener('submit', async (event) => {
@@ -98,8 +103,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         const result = await response.json().catch(() => null);
         if (!response.ok || !result?.ok) throw new Error(result?.message || 'We could not accept your enquiry right now.');
         if (typeof _wfa_track !== 'undefined' && _wfa_track.wfa_post_submit) _wfa_track.wfa_post_submit(event);
-        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_id: form.id, page_path: location.pathname });
-        if (form.dataset.calculator && typeof window.gtag === 'function') window.gtag('event', 'calculator_lead', { page_path: location.pathname });
+        trackAnalytics('generate_lead', { form_id: form.id, page_path: location.pathname });
+        if (form.dataset.calculator) trackAnalytics('calculator_lead', { page_path: location.pathname });
         location.assign(result.redirect || '/thank-you/');
       } catch (error) {
         status.textContent = `${error.message} Call +91 78610 04918 or try again.`;

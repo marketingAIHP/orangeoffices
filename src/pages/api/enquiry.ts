@@ -23,7 +23,7 @@ function isRateLimited(ip?: string) {
   return current.count > RATE_LIMIT_MAX_REQUESTS;
 }
 const schema = z.object({
-  'First Name': z.string().trim().min(2).max(40), 'Last Name': z.string().trim().min(2).max(80), Email: z.string().trim().email().max(100), Company: z.string().trim().min(1).max(200), Mobile: z.string().trim().regex(/^[0-9+() -]{7,30}$/), City: z.string().trim().max(100).optional().default(''), Description: z.string().trim().max(5000).optional().default(''), zc_gad: z.string().trim().max(200).optional().default(''), service: z.literal('smarturl').optional(), 'cf-turnstile-response': z.string().min(1), aG9uZXlwb3Q: z.string().max(0).optional().default(''),
+  'Full Name': z.string().trim().min(2).max(120), Email: z.string().trim().email().max(100), Company: z.string().trim().min(1).max(200), Mobile: z.string().trim().regex(/^[0-9+() -]{7,30}$/), City: z.string().trim().max(100).optional().default(''), Description: z.string().trim().max(5000).optional().default(''), zc_gad: z.string().trim().max(200).optional().default(''), service: z.literal('smarturl').optional(), 'cf-turnstile-response': z.string().min(1), aG9uZXlwb3Q: z.string().max(0).optional().default(''),
 });
 const json = (message: string, status: number) => Response.json({ ok: false, message }, { status, headers: { 'cache-control': 'no-store' } });
 
@@ -40,7 +40,10 @@ export const POST: APIRoute = async ({ request }) => {
   catch { return json('We could not verify the spam check. Please try again.', 503); }
   if (!verification.success) return json('The spam check expired or could not be verified. Please try again.', 400);
   const lead = new URLSearchParams(zohoFields);
-  for (const name of ['First Name', 'Last Name', 'Email', 'Company', 'Mobile', 'City', 'Description', 'zc_gad', 'service'] as const) {
+  const [firstName, ...remainingName] = parsed.data['Full Name'].split(/\s+/);
+  lead.set('First Name', firstName);
+  lead.set('Last Name', remainingName.join(' ') || firstName);
+  for (const name of ['Email', 'Company', 'Mobile', 'City', 'Description', 'zc_gad', 'service'] as const) {
     const value = parsed.data[name]; if (value) lead.set(name, value);
   }
   try {
